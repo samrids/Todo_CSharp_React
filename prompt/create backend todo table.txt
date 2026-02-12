@@ -1,0 +1,8 @@
+อยากจะทำ app todo list ใช้ .net 10 เป็น backend  
+
+1.ให้สร้าง model ใน ToDo.BackEnd\Models
+2.Controller ให้อยู่ folder ToDo.BackEnd\Controllers
+3.Business logic ให้เก็บที่ ToDo.BackEnd\Repositories    (การเขียน code ใช้ repository pattern)
+4.ช่วยสร้าง api ที่เป็น CRUD todo list แบบง่ายๆให้หน่อย แล้วเขียนคู่มือให้ด้วยที่ api-manual.md
+5.DataContext อยู่ที่ ToDo.BackEnd\Data\DataContext.cs
+6.ไม่ need ว่าต้อง login ก่อน จะเทส api ง่ายๆ

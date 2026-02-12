@@ -1,0 +1,67 @@
+/* Additional app-specific styles */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Form input styles */
+input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* Checkbox styles */
+input[type="checkbox"] {
+  cursor: pointer;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* Button effects */
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Link styles */
+a {
+  text-decoration: none;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(167, 139, 250, 0.5);
+  color: white;
+}
