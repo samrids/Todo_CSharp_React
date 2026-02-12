@@ -24,14 +24,14 @@ export const todoService = {
 
     // Get completed todos
     getCompletedTodos: async () => {
-        const todos = await todoService.getAllTodos();
-        return todos.filter(todo => todo.isCompleted);
+        const response = await api.get('/api/todo/completed');
+        return response.data;
     },
 
     // Get incomplete todos
     getIncompleteTodos: async () => {
-        const todos = await todoService.getAllTodos();
-        return todos.filter(todo => !todo.isCompleted);
+        const response = await api.get('/api/todo/pending');
+        return response.data;
     },
 
     // Create new todo

@@ -31,6 +31,9 @@ namespace ToDo.BackEnd.Repositories
 
         public async Task<TodoItem> CreateAsync(TodoItem todoItem)
         {
+            todoItem.Id = 0; // Ensure auto-generation
+            todoItem.IsCompleted = false;
+            todoItem.CompletedAt = null;
             todoItem.CreatedAt = DateTime.UtcNow;
             todoItem.UpdatedAt = DateTime.UtcNow;
             
@@ -51,19 +54,20 @@ namespace ToDo.BackEnd.Repositories
 
             existingTodo.Title = todoItem.Title;
             existingTodo.Description = todoItem.Description;
-            existingTodo.IsCompleted = todoItem.IsCompleted;
             existingTodo.Priority = todoItem.Priority;
             existingTodo.DueDate = todoItem.DueDate;
             existingTodo.UpdatedAt = DateTime.UtcNow;
 
-            // Update CompletedAt when status changes
-            if (todoItem.IsCompleted && existingTodo.CompletedAt == null)
+            // Update CompletedAt when completion status changes
+            if (todoItem.IsCompleted != existingTodo.IsCompleted)
             {
-                existingTodo.CompletedAt = DateTime.UtcNow;
+                existingTodo.IsCompleted = todoItem.IsCompleted;
+                existingTodo.CompletedAt = todoItem.IsCompleted ? DateTime.UtcNow : null;
             }
-            else if (!todoItem.IsCompleted)
+            else if (todoItem.IsCompleted && todoItem.CompletedAt != null)
             {
-                existingTodo.CompletedAt = null;
+                // Preserve CompletedAt if explicitly provided (e.g. from ToggleComplete)
+                existingTodo.CompletedAt = todoItem.CompletedAt;
             }
 
             await _context.SaveChangesAsync();
